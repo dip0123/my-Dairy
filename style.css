@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+:root{--ink:#5a3440;--berry:#793d55;--pink:#f4d1d7;--paper:#fcece8;--line:#d9a9ad}
+body{margin:0;min-height:100vh;padding:22px 14px;color:var(--ink);font-family:'Patrick Hand',cursive;background-color:#f6d7dc;background-image:linear-gradient(90deg,rgba(255,255,255,.42) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.42) 50%,transparent 50%);background-size:28px 28px;display:flex;justify-content:center;align-items:center}
+button{font:inherit;cursor:pointer}
+.site-shell{width:min(100%,520px);min-height:620px;display:flex;flex-direction:column;justify-content:center}
+.screen{display:none;animation:appear .35s ease both}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.note-card,.letter-paper{position:relative;margin:12px auto;padding:48px 24px 34px;width:100%;min-height:510px;text-align:center;background-color:#fcece8;background-image:radial-gradient(#d7b5ae 0.65px,transparent .65px);background-size:5px 5px;border:1px solid #e2bfc0;box-shadow:0 12px 32px #743d4c25;overflow:hidden}
+.note-card:before,.letter-paper:before{content:"";position:absolute;inset:11px;border:1px dashed #d7a6aa;pointer-events:none}
+.welcome-card{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.flower{position:absolute;color:#c77b83;font-size:48px;text-shadow:1px 2px #f7c9cb}
+.flower-top{top:12px;right:20px;transform:rotate(15deg)}.flower-bottom{bottom:8px;left:20px;transform:rotate(-18deg)}
+.tiny-label,.eyebrow{font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#a56b78}
+h1,h2{font-family:'Playfair Display',serif;color:#a65f70;font-weight:500}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.12;margin:20px 0 8px}
+h2{font-size:35px;margin:10px 0}
+.doodle{font-size:38px;margin:10px 0 0;color:#9d6a70}
+.hand{font-size:24px;color:#a65f70;margin:12px 0}
+.small-button{border:1px solid #8b5266;background:#fff7f1;color:#78445a;padding:7px 24px;border-radius:3px;box-shadow:2px 3px #d8aeb3;font-size:17px}
+.small-button:active,.envelope:active{transform:translateY(2px)}
+.footer-note,.bottom-note{font-size:17px;text-align:center;color:#986878;margin:8px 0}
+.envelope-card{min-height:560px;padding-top:54px}
+.intro{font-size:18px;margin:0 auto 22px;max-width:290px}
+.envelope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px 10px;max-width:360px;margin:22px auto}
+.envelope{border:0;background:transparent;color:var(--berry);padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:15px;line-height:1.1}
+.envelope-shape{width:58px;height:45px;background:#fff6f0;border:2px solid #7b405a;border-radius:4px;position:relative;display:grid;place-items:center;box-shadow:2px 3px #d6b0b4}
+.envelope-shape:before{content:"";position:absolute;top:0;left:0;width:0;height:0;border-left:27px solid transparent;border-right:27px solid transparent;border-top:21px solid #d9a7b1}
+.envelope-shape:after{content:"♥";position:absolute;bottom:5px;font-size:14px;color:#9a536d}
+.envelope:nth-child(3n+2) .envelope-shape{transform:rotate(2deg)}.envelope:nth-child(3n) .envelope-shape{transform:rotate(-2deg)}
+.back-link{display:block;margin:8px auto 0;border:0;background:transparent;color:#874d63;font-size:19px}
+.letter-paper{min-height:540px;padding:58px 30px 45px;background-color:#f8e4e1}
+.letter-message{font-size:21px;line-height:1.48;text-align:left;white-space:pre-wrap;max-width:390px;margin:20px auto;color:#53343e}
+.letter-photos{display:none;max-width:390px;margin:22px auto 12px}
+.letter-photos:not(:empty){display:grid;grid-template-columns:1fr;gap:10px}
+.letter-photos.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.letter-photos img{display:block;width:100%;max-height:300px;aspect-ratio:4/3;object-fit:cover;border:5px solid #fffaf5;box-shadow:0 3px 10px #70404a22;border-radius:3px}
+.letter-photos.gallery img{max-height:190px}
+.letter-photos img.image-missing{display:none}
+.signature{font-size:22px;color:#a65f70;text-align:right;max-width:390px;margin:20px auto}
+.corner-doodle{font-size:30px;text-align:right;max-width:390px;color:#a36b70}
+@media(max-width:380px){.note-card{padding-left:18px;padding-right:18px}.envelope-grid{gap:15px 5px}.envelope-shape{width:52px}.letter-message{font-size:19px}.letter-paper{padding-left:22px;padding-right:22px}}
